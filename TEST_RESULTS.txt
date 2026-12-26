@@ -1,0 +1,14 @@
+PASS touching edges allowed
+PASS overlapping squares rejected
+PASS separated rotated squares
+PASS rotated intersection
+PASS rotated bounding width
+PASS out of board rejected
+PASS four square compact packing
+PASS level 1 solvable
+PASS level 2 solvable
+PASS level 3 solvable
+PASS level 4 solvable
+PASS level 5 solvable
+12 tests passed
+All five opening boards valid

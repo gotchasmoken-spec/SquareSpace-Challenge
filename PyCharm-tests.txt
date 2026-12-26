@@ -1,0 +1,33 @@
+##teamcity[enteredTheMatrix timestamp='2026-12-26T05:03:26.735']
+##teamcity[testCount timestamp='2026-12-26T05:03:26.866' count='3']
+##teamcity[testSuiteStarted timestamp='2026-12-26T05:03:26.868' locationHint='python<.>://test_build' name='test_build' nodeId='1' parentNodeId='0']
+##teamcity[testSuiteStarted timestamp='2026-12-26T05:03:26.868' locationHint='python<.>://test_build.BoothBuild' name='BoothBuild' nodeId='2' parentNodeId='1']
+##teamcity[testStarted timestamp='2026-12-26T05:03:26.868' captureStandardOutput='true' locationHint='python<.>://test_build.BoothBuild.test_grid' name='test_grid' nodeId='3' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-26T05:03:26.868' duration='2' locationHint='python<.>://test_build.BoothBuild.test_grid' name='test_grid' nodeId='3' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-26T05:03:26.868' captureStandardOutput='true' locationHint='python<.>://test_build.BoothBuild.test_invalid_sizes' name='test_invalid_sizes' nodeId='4' parentNodeId='2']
+##teamcity[testFinished timestamp='2026-12-26T05:03:26.869' duration='0' locationHint='python<.>://test_build.BoothBuild.test_invalid_sizes' name='test_invalid_sizes' nodeId='4' parentNodeId='2']
+##teamcity[testStarted timestamp='2026-12-26T05:03:26.869' captureStandardOutput='true' locationHint='python<.>://test_build.BoothBuild.test_release' name='test_release' nodeId='5' parentNodeId='2']
+PASS touching edges allowed
+PASS overlapping squares rejected
+PASS separated rotated squares
+PASS rotated intersection
+PASS rotated bounding width
+PASS out of board rejected
+PASS four square compact packing
+PASS level 1 solvable
+PASS level 2 solvable
+PASS level 3 solvable
+PASS level 4 solvable
+PASS level 5 solvable
+12 tests passed
+All five opening boards valid
+##teamcity[testFinished timestamp='2026-12-26T05:03:27.144' duration='275' locationHint='python<.>://test_build.BoothBuild.test_release' name='test_release' nodeId='5' parentNodeId='2']
+
+
+Ran 3 tests in 0.279s
+
+OK
+##teamcity[testSuiteFinished timestamp='2026-12-26T05:03:27.145' name='test_build.BoothBuild' nodeId='2' parentNodeId='1']
+##teamcity[testSuiteFinished timestamp='2026-12-26T05:03:27.145' name='test_build' nodeId='1' parentNodeId='0']
+Launching unittests with arguments python -m unittest test_build.BoothBuild in .
+
