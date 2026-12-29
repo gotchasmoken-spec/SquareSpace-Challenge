@@ -1,4 +1,4 @@
-PASS touching edges allowed
+..PASS touching edges allowed
 PASS overlapping squares rejected
 PASS separated rotated squares
 PASS rotated intersection
@@ -12,3 +12,10 @@ PASS level 4 solvable
 PASS level 5 solvable
 12 tests passed
 All five opening boards valid
+.
+----------------------------------------------------------------------
+Ran 3 tests in 0.657s
+
+OK
+PASS 4 tiles 228 connected placements 7 unique shapes
+PASS 5 tiles 571 connected placements 18 unique shapes

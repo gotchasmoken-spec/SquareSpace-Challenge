@@ -1,17 +1,23 @@
-# SquareSpace Challenge
+# SquareSpace Challenge | Shape Hunt
 
-A five-level puzzle for a shared event screen. Open index.html in a modern browser on a phone or desktop. No installation or network connection is required.
+Download the repository ZIP, extract it and open index.html in a modern browser. The game works offline. For a booth, use one shared browser in full screen. Players can use a nickname or play as Guest.
 
-Drag numbered squares to shrink the dashed outline. Select a piece and rotate in 15° steps. Pieces may touch but cannot overlap. Press Check fit to unlock the next puzzle. The timer begins when the board loads. New player returns to the first puzzle while keeping each level’s fastest time in memory. Reload to clear the session.
+## Shape Hunt
 
-## Build and verify
+Select four tiles joined along edges on the 5 × 5 board. Save a line, then try turning it. The second line earns nothing. Try an L and its mirror instead. One point per distinct shape. Bronze starts at one, silver at four and gold at seven. Discover all seven to unlock five tiles for the remainder of the minute. Up to 25 shapes are available.
 
-Run `python3 build.py` to generate index.html from template.html. The generator lays out each opening board on a quarter-unit grid. Run `python3 -m unittest test_build` with Python 3.10+ and Node.js 18+ to rebuild and test. Run `node geometry.test.cjs` for geometry checks alone.
+The two sprints keep separate top-five lists in browser storage when available. Clear site data to erase them. Menu abandons a round. Play again starts fresh with the same nickname. Use Menu to switch players.
 
-The tests load the actual shipped geometry functions, validate all five starts, and check a winning layout for every level. The game uses the separating axis theorem for rotated squares. Efficiency divides total tile area by the area of the smallest enclosing axis-aligned square.
+## Packing
 
-## JetBrains tooling
+Drag numbered tiles and rotate in 15° steps. The dashed square must shrink to the target without overlaps. Bank each fit for 100 points plus the remaining whole seconds. Reset keeps the sprint deadline. Practice has no deadline and tracks session times for five puzzles.
 
-The release build and tests ran through the bundled Python unittest runner from JetBrains PyCharm Community 2024.3.5, invoked from the command line. See PyCharm-tests.txt for the run with local paths shortened. The runner executed the Python generator, checked invalid configurations and grid alignment, and invoked the JavaScript geometry tests. The graphical IDE was not used.
+## Reproduce
 
-[Watch the gameplay demo](https://www.youtube.com/watch?v=Nd6iJ08mlm4) · [Download the offline game](https://github.com/gotchasmoken-spec/SquareSpace-Challenge/archive/refs/heads/main.zip)
+Python 3.10+ and Node.js 18+ are only needed to rebuild and test.
+
+    python3 build.py
+    python3 -m unittest test_build
+    node hunt.test.cjs
+
+The generator combines template.html with the layouts in build.py. The Python suite invokes geometry.test.cjs on the resulting file. The shape test enumerates every four- and five-cell selection on the board. See [the workflow story](AI_SHOWCASE.md) and [test output](TEST_RESULTS.txt).

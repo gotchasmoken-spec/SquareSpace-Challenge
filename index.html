@@ -1,12 +1,22 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='%2335d0aa'/%3E%3Crect x='15' y='15' width='15' height='15' fill='%23101a2a'/%3E%3Crect x='34' y='34' width='15' height='15' fill='%23101a2a'/%3E%3C/svg%3E"><title>SquareSpace Challenge</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#101a2a"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='5' y='5' width='54' height='54' rx='10' fill='%2335d0aa'/%3E%3Crect x='15' y='15' width='15' height='15' fill='%23101a2a'/%3E%3Crect x='34' y='34' width='15' height='15' fill='%23101a2a'/%3E%3C/svg%3E"><title>Shape Hunt | SquareSpace Challenge</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#101a2a;color:#eef6ff;font:16px system-ui,sans-serif}main{max-width:580px;margin:auto;padding:20px 16px 32px}header{display:flex;justify-content:space-between;align-items:center}h1{font-size:26px;letter-spacing:-1px;margin:0}#level{color:#7be4c8;font-weight:700}p{color:#b4c3d5;line-height:1.5;margin:8px 0 16px}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}.stat{background:#1a2b40;border:1px solid #34445b;padding:10px;border-radius:12px;font-size:12px;color:#b4c3d5}.stat strong{display:block;color:#fff;font-size:22px;margin-top:4px;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;aspect-ratio:1;border-radius:14px;background:#182638;touch-action:none;border:1px solid #40516a;outline-offset:4px}.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}button{border:1px solid #455873;background:#24364d;color:#fff;border-radius:12px;padding:14px 8px;font:600 15px system-ui;cursor:pointer}button:active{background:#405a77}#next{background:#35d0aa;color:#0b2630;border-color:transparent}button:disabled{opacity:.4;cursor:default}#status{min-height:44px;color:#d7e7f5;font-weight:600}footer{color:#91a5bd;font-size:12px} 
-</style></head><body><main><header><h1>SquareSpace Challenge</h1><span id="level"></span></header><p>Drag the squares into the smallest possible footprint. Tap a piece to select it, rotate as needed, and avoid overlaps. Pieces snap to a quarter-unit grid.</p>
-<div class="stats"><div class="stat">Footprint<strong id="foot">—</strong></div><div class="stat">Target side<strong id="target">—</strong></div><div class="stat">Time<strong id="time">0:00</strong></div></div>
+
+body{background:radial-gradient(ellipse at top,#203457,#080f20 75%);min-height:100svh}
+main{max-width:500px;padding:12px 14px}h1{font-size:23px}em{color:#70f7ca;font-style:normal}button{touch-action:manipulation}canvas{width:min(100%,46svh);margin:auto}
+.stats,.controls{margin:8px 0}.stat{padding:6px 10px}.stat strong{font-size:19px}
+#check,.go{background:#77ffce;color:#062a2a;border:none}.go{width:100%;font-size:18px;margin:6px 0}dialog{color:white;background:#14233c;border:1px solid #425579;border-radius:23px;width:min(91%,390px);padding:23px;box-shadow:0 22px 80px #0008}dialog::backdrop{background:#040a19bb;backdrop-filter:blur(6px)}
+h2{font-size:34px;letter-spacing:-1.5px;margin:8px 0}small{color:#76f5ca;letter-spacing:2px;font-weight:800}#rank{white-space:pre-line;line-height:1.6;font-variant-numeric:tabular-nums;color:#bed1ea;margin:10px 0}
+#bar{height:5px;background:#76f5ca;border-radius:9px;margin-bottom:9px}#status{font-size:14px;min-height:36px}#best{font-size:13px}#again{padding:10px}input{width:100%;border:1px solid #476080;border-radius:10px;background:#091528;padding:11px;color:white;font:16px system-ui}#award{color:#ffd077;font-weight:bold}#practice{width:100%}[hidden]{display:none!important}
+</style></head><body><main>
+<dialog id="menu" tabindex="-1"><small>TRENADOX　 /　 SQUARESPACE</small><h2 autofocus tabindex="-1" id="title">Shape Hunt</h2><div id="award"></div><p>How many shapes can you find in one minute? Tap four squares joined by edges, then save. Moving or turning a shape counts once.</p><p style="color:#ffd077">1 bronze　 ·　 4 silver　 ·　 7 gold</p><input id="tag" maxlength="10" placeholder="Player nickname (optional)" aria-label="Player nickname">
+<button class="go" id="hunt">Shape Hunt · 60s →</button><button style="width:100%" id="run">Packing sprint · 60s</button><button id="practice">Practice without a time limit</button><div id="rank" hidden></div></dialog>
+<header><h1>SquareSpace <em id="mode">Sprint</em></h1><span id="level"></span></header>
+<div class="stats"><div class="stat">Side / goal<strong><span id="foot"></span> / <span id="target"></span></strong></div><div class="stat">Points<strong id="score">0</strong></div><div class="stat">Clock<strong id="time"></strong></div></div><div id="bar"></div>
 <canvas id="board" width="600" height="600" tabindex="0" aria-label="Square packing board. Select a square by touch or mouse; keyboard arrows move selected square."></canvas>
-<div class="controls"><button id="left">↶ Rotate</button><button id="right">↷ Rotate</button><button id="reset">Reset</button><button id="prev">Previous</button><button id="check">Check fit</button><button id="next" disabled>Next level</button></div>
-<div id="status" role="status" aria-live="polite"></div><button id="again">New player</button> <span id="best"></span><footer id="eff"></footer></main>
+<div class="controls"><button id="left">↶ Rotate</button><button id="right">↷ Rotate</button><button id="reset">Reset</button><button id="prev">Previous</button><button id="check">Bank fit</button><button id="next" disabled>Next level</button></div>
+<div id="status" role="status" aria-live="polite"></div><button id="again">Menu</button> <span id="best"></span><footer id="eff"></footer></main>
 <script>
 
 const EPS=1e-8;
@@ -36,6 +46,8 @@ const cv=document.getElementById('board'),ctx=cv.getContext('2d'),$=id=>document
 const colors=['#2ac7a9','#f3b760','#81a8fc','#fa829b','#b2a0f2','#7ed0ef','#d9df80','#f2a57a','#a2e8b1'];
 let level=0,pieces=[],selected=-1,drag=null,start=0,won=false,elapsed=0;
 const px=60;
+let rush=false,deadline=0,score=0,clears=0,active=false,player='',ranks=[];
+try{ranks=JSON.parse(localStorage.squareSprint1||'[]')}catch{}
 const records=[];
 $('again').onclick=()=>{level=0;reset()};
 function showBest(){
@@ -43,8 +55,8 @@ function showBest(){
 }
 function reset(){
   showBest();
-  const L=LEVELS[level];pieces=L.tiles.map((t,i)=>({...t,color:colors[i]}));  selected=0;drag=null;won=false;start=Date.now();elapsed=0;
-  $('level').textContent=(level+1)+' / '+LEVELS.length;$('target').textContent=L.target.toFixed(1);
+  const L=LEVELS[level];pieces=L.tiles.map((t,i)=>({...t,color:colors[i]}));  if(rush)pieces.forEach(p=>{p.x=Math.round(p.x*2)/2;p.y=Math.round(p.y*2)/2});selected=0;drag=null;won=false;start=Date.now();elapsed=0;
+  $('level').textContent=(level+1)+' / '+LEVELS.length;$('target').textContent=L.target;
   $('prev').disabled=level===0;$('next').disabled=true;$('time').textContent='0:00';draw();
 }
 function path(v){ctx.beginPath();v.forEach(([x,y],i)=>i?ctx.lineTo(x*px,y*px):ctx.moveTo(x*px,y*px));ctx.closePath();}
@@ -53,22 +65,135 @@ function draw(){
   for(let i=1;i<10;i++){ctx.beginPath();ctx.moveTo(i*px,0);ctx.lineTo(i*px,600);ctx.moveTo(0,i*px);ctx.lineTo(600,i*px);ctx.stroke();}
   const b=bounds(pieces),ok=valid(pieces);
   ctx.setLineDash([8,6]);ctx.strokeStyle=ok?'#9cebd8':'#ff8395';ctx.lineWidth=2;ctx.strokeRect(b.l*px,b.t*px,b.side*px,b.side*px);ctx.setLineDash([]);
-  pieces.forEach((p,i)=>{path(vertices(p));ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle=i===selected?'#fff':'#142438';ctx.lineWidth=i===selected?4:2;ctx.stroke();ctx.fillStyle='#102137';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x*px,p.y*px);});
-  $('foot').textContent=b.side.toFixed(2);$('eff').textContent=ok?'Packing efficiency: '+(100*pieces.reduce((n,p)=>n+p.s*p.s,0)/(b.side*b.side)).toFixed(1)+'%':'Packing efficiency unavailable during overlap.';
-  $('status').textContent=won?'Level complete!':!ok?'Separate overlapping squares and keep them on the board.':b.side<=LEVELS[level].target+EPS?'Target reached! Tap Check fit.':'Keep packing — make the dashed square smaller.';
+  pieces.map((p,i)=>i).sort((a,b)=>(a===selected)-(b===selected)).forEach(i=>{const p=pieces[i];path(vertices(p));ctx.fillStyle=p.color;ctx.fill();ctx.strokeStyle=i===selected?'#fff':'#142438';ctx.lineWidth=i===selected?4:2;ctx.stroke();ctx.fillStyle='#102137';ctx.font='bold 22px system-ui';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(String(i+1),p.x*px,p.y*px);});
+  $('foot').textContent=Number(b.side.toFixed(2));$('eff').textContent=ok?'Packing efficiency: '+(100*pieces.reduce((n,p)=>n+p.s*p.s,0)/(b.side*b.side)).toFixed(1)+'%':'Packing efficiency unavailable during overlap.';
+  $('status').textContent=won?'Level complete!':!ok?'Separate overlapping squares and keep them on the board.':b.side<=LEVELS[level].target+EPS?(rush?'Target reached! Tap Bank fit.':'Target reached! Tap Check fit.'):'Keep packing — make the dashed square smaller.';
 }
 function position(e){const r=cv.getBoundingClientRect();return [(e.clientX-r.left)*10/r.width,(e.clientY-r.top)*10/r.height];}
 function contains(p,x,y){const a=-p.a*Math.PI/180,dx=x-p.x,dy=y-p.y;return Math.abs(dx*Math.cos(a)-dy*Math.sin(a))<=p.s/2&&Math.abs(dx*Math.sin(a)+dy*Math.cos(a))<=p.s/2;}
-function move(x,y){if(selected<0||won)return;const p=pieces[selected],a=p.a*Math.PI/180,h=p.s/2*(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));p.x=Math.max(h,Math.min(10-h,Math.round(x*4)/4));p.y=Math.max(h,Math.min(10-h,Math.round(y*4)/4));draw();}
+function move(x,y){if(selected<0||won)return;const p=pieces[selected],a=p.a*Math.PI/180,h=p.s/2*(Math.abs(Math.cos(a))+Math.abs(Math.sin(a)));p.x=Math.max(h,Math.min(10-h,Math.round(x*(rush?2:4))/(rush?2:4)));p.y=Math.max(h,Math.min(10-h,Math.round(y*(rush?2:4))/(rush?2:4)));draw();}
 cv.addEventListener('pointerdown',e=>{if(won)return;const [x,y]=position(e);for(let i=pieces.length-1;i>=0;i--)if(contains(pieces[i],x,y)){selected=i;drag={x:x-pieces[i].x,y:y-pieces[i].y};cv.setPointerCapture(e.pointerId);draw();break;}});
 cv.addEventListener('pointermove',e=>{if(drag){const [x,y]=position(e);move(x-drag.x,y-drag.y);}});
 for(const ev of ['pointerup','pointercancel','lostpointercapture'])cv.addEventListener(ev,()=>{drag=null;});
 function rotate(n){if(won||selected<0)return;const p=pieces[selected];p.a=(p.a+n+360)%360;move(p.x,p.y);}
 $('left').onclick=()=>rotate(-15);$('right').onclick=()=>rotate(15);$('reset').onclick=reset;
 $('prev').onclick=()=>{if(level>0){level--;reset();}};
-$('check').onclick=()=>{if(won)return;if(valid(pieces)&&bounds(pieces).side<=LEVELS[level].target+EPS){won=true;const seconds=(Date.now()-start)/1000;
-records[level]=Math.min(records[level]??Infinity,seconds);showBest();$('next').disabled=level===LEVELS.length-1;draw();$('status').textContent=level===LEVELS.length-1?'All levels complete!':'Level complete! Advance to the next puzzle.';}else{draw();$('status').textContent='Not quite: reach the target without overlap.';}};
+
+function menu(msg='Shape Hunt',award=''){
+ active=false;won=true;drag=null;
+ $('title').textContent=msg;$('award').textContent=award;
+ $('rank').textContent='PACKING TOP 5  /  THIS DEVICE\n'+(ranks.map((r,i)=>(i+1)+'   '+r.player+'   ·   '+r.score+' pts').join('\n')||'Set the first score.');
+ $('rank').hidden=!award;$('menu').showModal()
+}
+$('menu').oncancel=e=>e.preventDefault();
+$('again').onclick=()=>menu();
+function begin(timed){
+ $('menu').close();rush=timed;active=true;player=$('tag').value.trim()||'Guest';
+ score=clears=level=0;deadline=Date.now()+60000;
+ $('mode').textContent=rush?'Sprint':'Practice';
+ $('score').textContent=rush?'0':'—';
+ for(let id of ['prev','next','best','bar'])$(id).hidden=rush? id!=='bar':id==='bar';
+ $('check').textContent=rush?'Bank fit':'Check fit';
+ reset();tick()
+}
+$('run').onclick=()=>begin(true);$('practice').onclick=()=>begin(false);
+function finish(){
+ if(!active)return;
+ const best=score>(ranks[0]?.score||0);
+ if(score){ranks.push({score,player});ranks.sort((a,b)=>b.score-a.score);ranks=ranks.slice(0,5);try{localStorage.squareSprint1=JSON.stringify(ranks)}catch{}}
+ menu(score+' points',(best?'New high score! ':'')+(clears===5?'Gold':clears>=3?'Silver':clears?'Bronze':'Time’s up')+' · '+clears+' of 5 cleared');
+ $('run').textContent='Play again →'
+}
+function tick(){
+ if(!active)return;
+ if(rush){
+ let ms=Math.max(0,deadline-Date.now());
+ $('time').textContent=Math.ceil(ms/1000)+'s';$('bar').style.width=ms/600+'%';$('bar').style.background=ms<=10000?'#ff845e':'#76f5ca';
+ if(!ms)finish()
+ }else if(!won)$('time').textContent=((Date.now()-start)/1000).toFixed(1)+'s'
+}
+$('check').onclick=()=>{
+ const now=Date.now();
+ if(!active||won)return;
+ if(rush&&now>=deadline)return finish();
+ if(!valid(pieces)||bounds(pieces).side>LEVELS[level].target+EPS){draw();return}
+ won=true;drag=null;
+ if(rush){
+ const gain=100+Math.floor((deadline-now)/1000);
+ score+=gain;clears++;$('score').textContent=score;
+ if(clears===5)return finish();
+ level++;reset();tick();$('status').textContent='+'+gain+' pts!  '+(clears===1?'Bronze earned! ':clears===3?'Silver earned! ':'')+'Next: '+LEVELS[level].name;
+ $('score').animate([{color:'#ffd077',transform:'translateY(-5px)'},{color:'white'}],550);return
+ }
+ records[level]=Math.min(records[level]??Infinity,(now-start)/1000);showBest();$('next').disabled=level===4;draw();
+ if(level===4)$('status').textContent='All five complete! Open Menu to race.'
+};
 $('next').onclick=()=>{if(won&&level<LEVELS.length-1){level++;reset();}};
 cv.addEventListener('keydown',e=>{const p=pieces[selected];if(!p||won)return;const d=e.shiftKey?1:.25,delta={ArrowLeft:[-d,0],ArrowRight:[d,0],ArrowUp:[0,-d],ArrowDown:[0,d]};if(delta[e.key]){e.preventDefault();move(p.x+delta[e.key][0],p.y+delta[e.key][1]);}else if(e.key==='r'){rotate(15);}else if(e.key==='Tab'&&e.ctrlKey){e.preventDefault();selected=(selected+1)%pieces.length;draw();}});
-setInterval(()=>{if(!won)elapsed=Math.floor((Date.now()-start)/1000);$('time').textContent=Math.floor(elapsed/60)+':'+String(elapsed%60).padStart(2,'0');},250);reset();
-</script></body></html>
+reset();menu();setInterval(tick,80);
+</script><style>
+#shape button.on{color:#062a2a}#shape{position:fixed;inset:0;overflow:auto;background:#0b162c;z-index:3;text-align:center;padding:14px}#shape article{max-width:430px;margin:auto}#grid{margin:12px auto;display:grid;grid-template-columns:repeat(5,1fr);gap:5px;width:min(100%,40svh);aspect-ratio:1}#grid button{padding:0;border-radius:8px;background:#203452}#grid .on{background:#66f6c3;box-shadow:inset 0 -5px #29b498}#tiles{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin:10px}#tiles svg{width:34px;height:34px}#note{color:#ffd077;min-height:40px}#shape p{font-size:15px;margin:6px}#clock{color:#77ffce}
+</style>
+<section id="shape" hidden><article><header><small>SHAPE HUNT</small><strong id="clock"></strong><button id="quit">Menu</button></header>
+<h2 id="total"></h2><p id="how"></p><div id="grid"></div>
+<div id="note" role="status"></div><button class="go" id="bank">Save shape</button><button id="clear">Clear grid</button>
+<div id="tiles"></div></article></section>
+<script>
+function keyOf(cells){
+ let keys=[];
+ for(let i=0;i<4;i++){
+ let x=Math.min(...cells.map(p=>p[0])),y=Math.min(...cells.map(p=>p[1]));
+ keys.push(cells.map(([a,b])=>[a-x,b-y].join(',')).sort().join(';'));
+ cells=cells.map(([a,b])=>[-b,a])
+ }
+ return keys.sort()[0]
+}
+function joined(cells){
+ let seen=new Set([cells[0]]);
+ for(let [x,y] of seen)for(let p of cells)if(Math.abs(x-p[0])+Math.abs(y-p[1])===1)seen.add(p);
+ return seen.size===cells.length
+}
+let found,chosen,until,size,playing=false,leaders=[];
+try{leaders=JSON.parse(localStorage.hunt2||'[]')}catch{}
+function paint(){
+ [...$('grid').children].forEach((b,i)=>{b.className=chosen.has(i)?'on':'';b.textContent=chosen.has(i)?'◆':'';b.setAttribute('aria-pressed',chosen.has(i))});
+ $('total').textContent=found.size+' found · '+chosen.size+'/'+size+' tiles';
+}
+function clearTiles(){chosen=new Set;paint()}
+function hunt(){
+ $('menu').close();document.querySelector('main').hidden=true;$('shape').hidden=false;playing=true;until=Date.now()+60000;found=new Set;size=4;
+ $('tiles').replaceChildren();$('note').textContent='Try a straight line first.';
+ $('how').textContent='Join 4 tiles along edges. Turns repeat. Distinct mirrors count. Find 7 to unlock 5 tiles.';
+ $('bank').textContent='Save shape';$('clear').hidden=false;$('grid').hidden=false;clearTiles();huntTick()
+}
+for(let i=0;i<25;i++){
+ let b=document.createElement('button');b.setAttribute('aria-label','Row '+(1+Math.floor(i/5))+' column '+(1+i%5));
+ b.onclick=()=>{if(!playing)return;if(chosen.has(i))chosen.delete(i);else if(chosen.size<size)chosen.add(i);else{$('note').textContent='Tap a lit square to remove it.';return}
+ $('note').textContent=chosen.size===size?'Tap Save shape.':'Pick '+(size-chosen.size)+' more.';paint()};$('grid').append(b)
+}
+$('clear').onclick=()=>{clearTiles();$('note').textContent='Try a new shape.'};
+$('quit').onclick=()=>{playing=false;document.querySelector('main').hidden=false;$('shape').hidden=true;menu()};
+function huntTick(){
+ if(!playing)return;
+ let left=Math.max(0,until-Date.now());$('clock').textContent=Math.ceil(left/1000)+'s';
+ if(left&&found.size<25)return;
+ playing=false;$('grid').hidden=true;$('clear').hidden=true;
+ let n=found.size,high=n>(leaders[0]?.n||0);
+ if(n){leaders.push({n,name:$('tag').value.trim()||'Guest'});leaders.sort((a,b)=>b.n-a.n);leaders=leaders.slice(0,5);try{localStorage.hunt2=JSON.stringify(leaders)}catch{}}
+ $('total').textContent=n+' shapes';$('how').textContent=(high?'New record! ':'')+(n>=7?'Gold':n>=4?'Silver':n?'Bronze':'Try again');
+ $('note').style.whiteSpace='pre-line';$('note').textContent='SHAPE HUNT · DEVICE TOP 5\n'+leaders.map((r,i)=>(i+1)+'. '+r.name+' · '+r.n).join('\n');$('bank').textContent='Play again'
+}
+$('bank').onclick=()=>{
+ if(!playing)return hunt();huntTick();if(!playing)return;
+ let c=[...chosen].map(i=>[i%5,Math.floor(i/5)]);
+ if(c.length!==size||!joined(c)){$('note').textContent='Join '+size+' tiles edge to edge.';return}
+ let k=keyOf(c);
+ if(found.has(k)){$('note').textContent='Already found! Change one tile.';return}
+ found.add(k);$('tiles').insertAdjacentHTML('beforeend','<svg viewBox="0 0 5 5">'+c.map(([x,y])=>'<rect x="'+x+'" y="'+y+'" width=".92" height=".92" fill="#75fbd2"/>').join('')+'</svg>');
+ $('note').textContent='+1 shape! '+(found.size===1?'Bronze earned!':found.size===4?'Silver earned!':'Keep going.');
+ if(found.size===7){size=5;$('how').textContent='Now join FIVE squares. Keep collecting!';$('note').textContent='Gold! Five tiles unlocked.'}
+ clearTiles();huntTick()
+};
+$('hunt').onclick=hunt;setInterval(huntTick,80)
+</script>
+</body></html>
